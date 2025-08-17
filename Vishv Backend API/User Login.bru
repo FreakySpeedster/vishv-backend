@@ -1,0 +1,35 @@
+meta {
+  name: User Login
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "developer@example.com",
+    "password": "SecurePass123"
+  }
+}
+
+tests {
+  // Check for a 200 OK status and the presence of a token
+  if (res.status === 200 && res.body.token) {
+    // Set the 'jwtToken' environment variable
+    bru.setEnvVar("jwtToken", res.body.token);
+    console.log("✅ Token saved to environment variable");
+  }
+}
+
+settings {
+  encodeUrl: true
+}

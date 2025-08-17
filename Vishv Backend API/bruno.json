@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Vishv Backend API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

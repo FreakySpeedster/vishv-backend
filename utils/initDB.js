@@ -18,7 +18,9 @@ const createUsersTable = async () => {
 
   try {
     await query(createTableQuery);
-    console.log('✅ Users table created successfully');
+    if (process.env.NODE_ENV !== 'test') {
+      console.log('✅ Users table created successfully');
+    }
   } catch (error) {
     console.error('❌ Error creating users table:', error);
     throw error;
@@ -27,11 +29,15 @@ const createUsersTable = async () => {
 
 const initializeDatabase = async () => {
   try {
-    console.log('🔄 Initializing database...');
+    if (process.env.NODE_ENV !== 'test') {
+      console.log('🔄 Initializing database...');
+    }
     
     await createUsersTable();
     
-    console.log('✅ Database initialization completed');
+    if (process.env.NODE_ENV !== 'test') {
+      console.log('✅ Database initialization completed');
+    }
   } catch (error) {
     console.error('❌ Database initialization failed:', error);
     process.exit(1);

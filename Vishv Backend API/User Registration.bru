@@ -1,0 +1,51 @@
+meta {
+  name: User Registration
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "developer3@example.com",
+    "password": "SecurePass123",
+    "firstName": "Backend",
+    "lastName": "Developer"
+  }
+}
+
+tests {
+  // Alternative working syntax
+  console.log("=== Testing Response ===");
+  
+  if (res.status === 201 && res.body.token) {
+    try {
+      // Try different Bruno APIs
+      if (req.variables && req.variables.set) {
+        req.variables.set("jwtToken", res.body.token);
+        console.log("✅ Token saved to variables");
+      } else if (req.environment && req.environment.set) {
+        req.environment.set("jwtToken", res.body.token);
+        console.log("✅ Token saved to environment");
+      } else {
+        throw new Error("No available API found");
+      }
+    } catch (error) {
+      console.log("⚠️ Auto-save failed. Manual copy required:");
+      console.log("Token:", res.body.token);
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
